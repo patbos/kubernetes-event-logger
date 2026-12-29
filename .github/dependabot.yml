@@ -5,7 +5,13 @@ updates:
     directory: /
     schedule:
       interval: daily
-    # Open PR for each update (don't batch)
+    # Kubernetes modules must move together to keep their APIs compatible.
+    groups:
+      kubernetes:
+        patterns:
+          - "k8s.io/api"
+          - "k8s.io/apimachinery"
+          - "k8s.io/client-go"
     open-pull-requests-limit: 10
     reviewers:
       - patbos
